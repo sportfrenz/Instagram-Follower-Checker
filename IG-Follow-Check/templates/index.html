@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Follow Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      color: #262626;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #111;
+    }
+
+    form {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    input[type="file"] {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      background-color: #3897f0;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #2a76c2;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .box {
+      background-color: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 5px;
+      color: #111;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      overflow-y: auto;
+      max-height: 400px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: #3897f0;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: #125688;
+    }
+
+    @media (max-width: 900px) {
+      .results {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Instagram Follow Checker</h1>
+
+  <form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Upload and Check</button>
+  </form>
+
+  {% if uploaded %}
+    <div class="results">
+      <div class="box">
+        <h2>People You Follow Who Don’t Follow Back ({{ not_following_back|length }})</h2>
+        <ul>
+          {% for user in not_following_back %}
+            <li><a href="https://www.instagram.com/{{ user }}" target="_blank">{{ user }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>People Who Follow You But You Don’t Follow Back ({{ not_following|length }})</h2>
+        <ul>
+          {% for user in not_following %}
+            <li><a href="https://www.instagram.com/{{ user }}" target="_blank">{{ user }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Mutuals ({{ mutuals|length }})</h2>
+        <ul>
+          {% for user in mutuals %}
+            <li><a href="https://www.instagram.com/{{ user }}" target="_blank">{{ user }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+</body>
+</html>
